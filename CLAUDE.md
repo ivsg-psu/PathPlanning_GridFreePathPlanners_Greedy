@@ -25,7 +25,8 @@
 ## Commands
 - Demo: `script_demo_Greedy`, in the repo root. It installs the libraries, sets the path and opens the demo menu. The first run needs internet access. (run hidden by Claude, 2026-12-23)
 - One function's tests: `script_test_fcn_Greedy_<name>`, after the demo has run once in the same MATLAB session. (all four run by Claude, 2026-12-23)
-- Full test suite: `script_test_all_functions` from the repo root, after the same setup. It appends its log to `script_test_fcn_Greedy_all_stdout.txt`, a tracked file. (source: that file; Claude has not run it)
+- Full test suite: `script_test_all_functions` from the repo root, after the same setup. About 90 s. It writes its log to `script_test_fcn_Greedy_all_stdout.txt`, which git ignores. (run hidden by Claude, 2026-12-23)
+- The suite runs each `%%` section of a test script on its own, so every test case must make its own variables: a script that passes when run whole can still fail there.
 - Release check (slow): the section "Check if repo is ready for release" in `script_demo_Greedy.m`. (Claude has not run it)
 - Hidden demo test: `setenv('MATLABFLAG_GREEDY_DEMO_MENU_RESPONSES','1|2|3|4|5|q')`, then the demo.
 

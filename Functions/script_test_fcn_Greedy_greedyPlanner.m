@@ -277,7 +277,12 @@ titleString = sprintf('TEST case: no route gives empty outputs, with and without
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
 figHandle = figure(figNum); clf(figHandle);
 
-% The same points, with every move blocked
+% Two points, the start and the finish, with every move blocked
+pointsWithData = [...
+    1  0  1  1 1
+    1  5  2  1 2
+    0  0  3 -1 1
+    2  0  4 -1 2];
 cGraph = inf(4,4);
 [cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, (-1));
 assert(isempty(cost));
@@ -303,6 +308,11 @@ old_check_inputs = getenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS");
 old_do_debug     = getenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG");
 setenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS","1");
 setenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG","0");
+pointsWithData = [...
+    1  0  1  1 1
+    1  5  2  1 2
+    0  0  3 -1 1
+    2  0  4 -1 2];
 goodCosts = ones(4,4);
 badCases = {
     goodCosts,       pointsWithData(:,1:4), 'Greedy:greedyPlanner:badPointsWithData'; % four columns

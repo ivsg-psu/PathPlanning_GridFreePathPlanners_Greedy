@@ -51,3 +51,13 @@ Affects: W004, Utilities/ (git-ignored), Installer/.
 "B: Show both": the demos show the old planner beside the new one.  ← Q012 B (ends the condition in D006)
 Why: not stated.
 Affects: DemoScripts/script_demo_Greedy_oldAndNew.m (demo 5), T001.
+
+## D009 · 2026-12-23 05:05 ET · Sean Brennan
+"A: Remove all three": Documents/LapsLibrary.pptx, Images/fcn_Greedy_greedyPlanner.fig and script_test_fcn_Greedy_all_stdout.txt leave the repo.  ← Q015 A
+Why: nothing uses them; git history keeps them.
+Affects: W005, .gitignore (the test log is now ignored).
+
+## D010 · 2026-12-23 05:05 ET · Sean Brennan
+"Please hold merge requests until tomorrow. Continue in unattended mode hereafter."
+Why: not stated.
+Affects: W004 (no merge request before 2026-12-24).
