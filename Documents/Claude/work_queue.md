@@ -13,7 +13,7 @@ Next IDs: Q009 · S001 · W003 · D002 · T001 · B001 · L001 · R001
 - **MapGen, VGraph, DebugTools**: the IVSG libraries for maps, visibility graphs, and setup and input checks. (source: `README.md`:135-139)
 
 ## Priorities
-*As of: 2026-12-22 22:42*
+*As of: 2026-12-22 22:43*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Running the demo does not change repo files unexpectedly
@@ -46,7 +46,7 @@ Next IDs: Q009 · S001 · W003 · D002 · T001 · B001 · L001 · R001
 - **Sean's part:** Light: pick the fixes and review them
 - **Duration:** Claude 5 min, Sean 10 min
 - **Can start:** now
-- **As of:** 2026-12-22 20:47
+- **As of:** 2026-12-22 22:43
 - **ID:** W002
 
 ## Waiting on the user
@@ -82,7 +82,7 @@ Next IDs: Q009 · S001 · W003 · D002 · T001 · B001 · L001 · R001
 - Line 87 says the start and finish are "usually" the last two points. The planner always takes the last two rows (`fcn_Greedy_greedyPlanner.m`:232-235).
 - Lines 186 and 216 say every function has a test script. `fcn_Greedy_greedyPlanner_OLD` has none of its own; the planner's test script calls it.
 - Line 123 describes "point and patch association" code, which is not in this repo.
-- Lines 107 and 244 give the repo address with `GridFreePlanners`; `script_demo_Greedy.m`:9 has `GridFreePathPlanners`. Not checked which is right.
+- Lines 106 and 244 give the wrong repo address (`PathPlanning_GridFreePlanners_Greedy`). The address in `script_demo_Greedy.m`:9 is right: `https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Greedy`. (source: the output of `git push`, 2026-12-22 22:43) The README's title (lines 1 and 15) uses the same wrong name, and the link text on line 244 starts with `hhttps`. The image file on line 19 really has that name, so its link must stay unless the file is renamed too.
 - Not checkable from this repo: line 101 (MATLAB 2020b or higher, because of DebugTools).
 
 ## Finished (newest first)
