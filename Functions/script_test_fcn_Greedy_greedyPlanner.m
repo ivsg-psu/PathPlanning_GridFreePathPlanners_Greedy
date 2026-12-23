@@ -1,6 +1,8 @@
 % script_test_fcn_Greedy_greedyPlanner
 
 % a basic test of the greedy planner algorithm implementation
+%
+% IVSG template: test script v1.2 (2026-12-12)
 
 % REVISION HISTORY:
 %
@@ -38,6 +40,18 @@
 %
 % 2025_11_22 by Sean Brennan, sbrennan@psu.edu
 % - Added non-convex test case
+%
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In TEST case 20001
+%   % * Tells MapGen and VGraph that the obstacle is non-convex. MapGen
+%   %   % stops with an error otherwise
+%   % * Checks the route and its length
+% - Added TEST cases 20002 to 20004: a small cost graph with a known
+%   % answer, no route, and wrong inputs
+% - "Make sure plot opened up" looks in the case's own figure, not in gcf:
+%   % in hidden runs MATLAB can make another figure current
+% - The speed comparison also times input checks turned off by environment
+%   % variable
 
 % TO-DO
 % 2025_11_21 by Sean Brennan, sbrennan@psu.edu
@@ -70,7 +84,7 @@ fprintf(1,'Figure: 1XXXXXX: DEMO cases\n');
 figNum = 10001;
 titleString = sprintf('DEMO case: plan path through field with greedy planner');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
-figure(figNum); clf;
+figHandle = figure(figNum); clf(figHandle);
 
 % start and finish (x,y) coordinates
 start_xy = [0.0, 0.5];
@@ -115,27 +129,34 @@ cGraph_heuristic = fcn_VGraph_costCalculate(vGraph, pointsWithData, 'distance fr
 cGraph_movement  = fcn_VGraph_costCalculate(vGraph, pointsWithData, 'movement distance', (-1));
 cGraph = cGraph_movement + cGraph_heuristic;
 
-% Plan path through field using greedy planner
+% Plan path through field using greedy planner. The call, exactly as you
+% would type it:
+%   cGraph         - the cost of each move, from the row's point to the
+%                    column's point; Inf where there is no way through
+%   pointsWithData - the points: every corner, then the start, then the
+%                    finish
+%   figNum         - the figure to plot into (omit it for no plot)
 [cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, (figNum));
 
-sgtitle(titleString, 'Interpreter','none');
+sgtitle(figHandle, titleString, 'Interpreter','none');
 
+% For automatic testing only: check the results
 % Check variable types
 assert(isnumeric(cost));
 assert(isnumeric(route));
 
 % Check variable sizes
-assert(size(cost,1)==1); 
-assert(size(cost,2)==1); 
-assert(size(route,1)>=2); 
-assert(size(route,2)==2); 
+assert(size(cost,1)==1);
+assert(size(cost,2)==1);
+assert(size(route,1)>=2);
+assert(size(route,2)==2);
 
 % Check variable values
 assert(isequal(route(1,:), startPointData(1,1:2)));
 assert(isequal(route(end,:), finishPointData(1,1:2)));
 
 % Make sure plot opened up
-assert(isequal(get(gcf,'Number'),figNum));
+assert(~isempty(findobj(figHandle,'Type','axes')));
 
 
 %% Test cases start here. These are very simple, usually trivial
@@ -161,12 +182,12 @@ fprintf(1,'Figure: 2XXXXXX: TEST mode cases\n');
 figNum = 20001;
 titleString = sprintf('TEST case: non-convex simple polytope');
 fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
-figure(figNum); clf;
+figHandle = figure(figNum); clf(figHandle);
 
 clear polytopes
 polytopes(1).vertices = [0 0; -1 -2; 4 -1; 3 2.5; -1.5 1; 0 0];
-polytopes = fcn_MapGen_polytopesFillFieldsFromVertices(polytopes);
-goodAxis = [-3 7 -4 4];
+isNonconvex = 1; % MapGen stops with an error on a notch unless told it is meant
+polytopes = fcn_MapGen_polytopesFillFieldsFromVertices(polytopes, isNonconvex);
 startXY = [-0.5 -0.5];
 finishXY = [6 -0.5];
 
@@ -184,7 +205,8 @@ end
 % starts = [all_pts; start; finish];
 
 % Fill in vGraph
-vGraph = fcn_VGraph_clearAndBlockedPointsGlobal(polytopes, pointsWithData, pointsWithData, [], -1);
+isConcave = 1; % the obstacle has a notch
+vGraph = fcn_VGraph_clearAndBlockedPointsGlobal(polytopes, pointsWithData, pointsWithData, (isConcave), -1);
 
 % NOTE: the old planner will hang with non-convex obstacles
 if 1==0
@@ -200,24 +222,112 @@ cGraph = cGraph_movement + cGraph_heuristic;
 % Plan path through field using greedy planner
 [cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, (figNum));
 
-sgtitle(titleString, 'Interpreter','none');
+sgtitle(figHandle, titleString, 'Interpreter','none');
 
 % Check variable types
 assert(isnumeric(cost));
 assert(isnumeric(route));
 
 % Check variable sizes
-assert(size(cost,1)==1); 
-assert(size(cost,2)==1); 
-assert(size(route,1)>=2); 
-assert(size(route,2)==2); 
+assert(size(cost,1)==1);
+assert(size(cost,2)==1);
+assert(size(route,1)>=2);
+assert(size(route,2)==2);
 
-% Check variable values
-assert(isequal(route(1,:), startPointData(1,1:2)));
-assert(isequal(route(end,:), finishPointData(1,1:2)));
+% Check variable values: into the notch, out by the lower corner, along
+% the lower edge, and on to the finish
+assert(isequal(route, [startXY; 0 0; -1 -2; 4 -1; finishXY]));
+assert(abs(cost-(sqrt(0.5)+sqrt(5)+sqrt(26)+sqrt(4.25)))<1e-10);
 
 % Make sure plot opened up
-assert(isequal(get(gcf,'Number'),figNum));
+assert(~isempty(findobj(figHandle,'Type','axes')));
+
+%% TEST case: a small cost graph with a known answer
+figNum = 20002;
+titleString = sprintf('TEST case: a small cost graph with a known answer');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); close(figNum);
+
+% Two points between the start (point 3) and the finish (point 4). Point 2
+% costs less to go to, so the planner goes there, although the route by
+% point 1 is shorter
+pointsWithData = [...
+    1  0  1  1 1
+    1  5  2  1 2
+    0  0  3 -1 1
+    2  0  4 -1 2];
+cGraph = inf(4,4);
+cGraph(3,1) = 10; % start to point 1
+cGraph(3,2) = 2;  % start to point 2: the cheapest first move
+cGraph(1,4) = 1;  % point 1 to finish
+cGraph(2,4) = 1;  % point 2 to finish
+[cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, ([]));
+
+assert(isequal(route, [0 0; 1 5; 2 0]));
+% The cost is the route's length, not the sum of its cGraph costs
+assert(abs(cost-2*sqrt(26))<1e-10);
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
+
+%% TEST case: no route gives empty outputs, with and without a plot
+figNum = 20003;
+titleString = sprintf('TEST case: no route gives empty outputs, with and without a plot');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figHandle = figure(figNum); clf(figHandle);
+
+% The same points, with every move blocked
+cGraph = inf(4,4);
+[cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, (-1));
+assert(isempty(cost));
+assert(isempty(route));
+
+% Plotting it is not an error either (it was before 2026_12_23)
+[cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, (figNum));
+assert(isempty(cost));
+assert(isempty(route));
+
+% Make sure plot opened up
+assert(~isempty(findobj(figHandle,'Type','axes')));
+
+%% TEST case: wrong inputs are errors, each with its own ID
+figNum = 20004;
+titleString = sprintf('TEST case: wrong inputs are errors, each with its own ID');
+fprintf(1,'Figure %.0f: %s\n',figNum, titleString);
+figure(figNum); close(figNum);
+
+% Input checks are on only if the environment says so: turn them on here,
+% and put the user's settings back afterward
+old_check_inputs = getenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS");
+old_do_debug     = getenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG");
+setenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS","1");
+setenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG","0");
+goodCosts = ones(4,4);
+badCases = {
+    goodCosts,       pointsWithData(:,1:4), 'Greedy:greedyPlanner:badPointsWithData'; % four columns
+    goodCosts,       'abc',                 'Greedy:greedyPlanner:badPointsWithData'; % not numbers
+    1,               pointsWithData(1,:),   'Greedy:greedyPlanner:badPointsWithData'; % no row for the finish
+    goodCosts,       nan(4,5),              'Greedy:greedyPlanner:badPointsWithData'; % NaN
+    ones(4,3),       pointsWithData,        'Greedy:greedyPlanner:badCGraph';         % not square
+    ones(3,3),       pointsWithData,        'Greedy:greedyPlanner:badCGraph';         % not one row per point
+    nan(4,4),        pointsWithData,        'Greedy:greedyPlanner:badCGraph'};        % NaN
+errorIDs = cell(size(badCases,1),1);
+for ith_case = 1:size(badCases,1)
+    try
+        fcn_Greedy_greedyPlanner(badCases{ith_case,1}, badCases{ith_case,2});
+        errorIDs{ith_case} = 'no error';
+    catch ME
+        errorIDs{ith_case} = ME.identifier;
+    end
+end
+setenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS",old_check_inputs);
+setenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG",old_do_debug);
+assert(isequal(errorIDs, badCases(:,3)));
+
+% Make sure plot did NOT open up
+figHandles = get(groot, 'Children');
+assert(~any(figHandles==figNum));
 
 
 %% Fast Mode Tests
@@ -435,6 +545,27 @@ for ith_test = 1:Niterations
 end
 fast_method = toc;
 
+% Do calculation with input checks turned off by environment variable. The
+% user's settings are put back afterward, even if a call errors
+old_check_inputs = getenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS");
+old_do_debug     = getenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG");
+setenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS","0");
+setenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG","0");
+try
+    tic;
+    for ith_test = 1:Niterations
+        % Call the function
+        [cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, ([]));
+    end
+    env_method = toc;
+catch ME
+    setenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS",old_check_inputs);
+    setenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG",old_do_debug);
+    rethrow(ME);
+end
+setenv("MATLABFLAG_GREEDY_FLAG_CHECK_INPUTS",old_check_inputs);
+setenv("MATLABFLAG_GREEDY_FLAG_DO_DEBUG",old_do_debug);
+
 % Make sure plot did NOT open up
 figHandles = get(groot, 'Children');
 assert(~any(figHandles==figNum));
@@ -444,9 +575,10 @@ figure(373737);
 clf;
 hold on;
 
-X = categorical({'Normal mode','Fast mode'});
-X = reordercats(X,{'Normal mode','Fast mode'}); % Forces bars to appear in this exact order, not alphabetized
-Y = [slow_method fast_method ]*1000/Niterations;
+barLabels = {'Normal mode','Checks off (environment variable)','Fast mode (figNum=-1)'};
+X = categorical(barLabels);
+X = reordercats(X,barLabels); % Forces bars to appear in this exact order, not alphabetized
+Y = [slow_method env_method fast_method]*1000/Niterations;
 bar(X,Y)
 ylabel('Execution time (Milliseconds)')
 

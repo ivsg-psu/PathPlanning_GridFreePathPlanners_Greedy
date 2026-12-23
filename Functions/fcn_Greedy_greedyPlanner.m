@@ -14,15 +14,15 @@ function [cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, vararg
 %     graph, but instead of 1 values indicating visibility, a cost value
 %     is given for each element. For static maps, the visibility graph
 %     will not change, but costs may change depending on user-defined cost
-%     criteria.
+%     criteria. A pair of points with no way between them has the cost Inf.
+%     (A visibility graph cannot be given as it is: its 0, for "blocked",
+%     would be read as a move that costs nothing.)
 %
 %     pointsWithData: n-by-5 matrix of all the possible to/from points for
-%     visibility calculations including the vertex points on each obstacle,
-%     and if the user specifies, the start and/or end points. If the
-%     start/end points are omitted, the value of p is the same as the
-%     number of points within the polytope field, numPolytopeVertices.
-%     Otherwise, p is 1 or 2 larger depending on whether start/end is
-%     given. The information in the 5 columns is as follows:
+%     visibility calculations: the vertex points on each obstacle, then the
+%     start point, then the finish point. The last two rows are always
+%     taken as the start and the finish, in that order. The information in
+%     the 5 columns is as follows:
 %         x-coordinate
 %         y-coordinate
 %         point id number
@@ -42,13 +42,17 @@ function [cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, vararg
 % OUTPUTS:
 %
 %   cost: the total cost of the route planned, where cost is equivalent to
-%   distance
+%   distance: the length of the route, not the sum of its cGraph costs.
+%   Empty if there is no route.
 %
-%   route: the list of points in the planned route
+%   route: the list of points in the planned route, an M-by-2 matrix of x
+%   and y from the start to the finish. Empty if there is no route.
 %
 % DEPENDENCIES:
 %
-% none
+%   For plotting only:
+%   fcn_VGraph_helperFillPolytopesFromPointData
+%   fcn_MapGen_plotPolytopes
 %
 % EXAMPLES:
 %
@@ -57,6 +61,8 @@ function [cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, vararg
 %
 % This function was written in January 2024 by Steve Harnett
 % Questions or comments? contact sjharnett@psu.edu
+%
+% IVSG template: function v1.2 (2026-12-16), with positional inputs kept
 
 
 % REVISION HISTORY:
@@ -91,6 +97,16 @@ function [cost, route] = fcn_Greedy_greedyPlanner(cGraph, pointsWithData, vararg
 %
 % 2025_11_16 to 2025_11_19 by Sean Brennan, sbrennan@psu.edu
 % - Complete rewrite for clarity
+%
+% 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In fcn_Greedy_greedyPlanner
+%   % * Input checks use MATLAB's own functions, not
+%   %   % fcn_DebugTools_checkInputsToFunctions. cGraph is now checked too
+%   % * Plotting no longer stops with an error when there is no route
+%   % * Plotting calls name their axes
+%   % * Header: says how to mark blocked pairs, where the start and finish
+%   %   % go, and what is returned when there is no route
+%   % * No change to the routes or costs
 
 
 % TO-DO
@@ -147,9 +163,23 @@ if 0==flag_max_speed
         % Are there the right number of inputs?
         narginchk(2,MAX_NARGIN);
 
-        % Check the pointsWithData input, make sure it has 5 columns
-        fcn_DebugTools_checkInputsToFunctions(...
-            pointsWithData, '5column_of_numbers');
+        % Check the pointsWithData input: numbers in 5 columns, with a row
+        % for the start and a row for the finish at the end. The checks are
+        % MATLAB's own, written out here: faster than a general checking
+        % function, and no library is needed
+        if ~isnumeric(pointsWithData) || ~ismatrix(pointsWithData) || size(pointsWithData,2)~=5 || ...
+                size(pointsWithData,1)<2 || any(isnan(pointsWithData),'all')
+            error('Greedy:greedyPlanner:badPointsWithData', ...
+                'pointsWithData must be an N x 5 matrix of numbers, with 2 rows or more, without NaN.');
+        end
+
+        % Check the cGraph input: a square matrix of costs, one row and one
+        % column per point. Inf is allowed: it means "no way through"
+        if ~isnumeric(cGraph) || ~ismatrix(cGraph) || size(cGraph,1)~=size(cGraph,2) || ...
+                size(cGraph,1)~=size(pointsWithData,1) || any(isnan(cGraph),'all')
+            error('Greedy:greedyPlanner:badCGraph', ...
+                'cGraph must be an N x N matrix of costs, with one row per row of pointsWithData, without NaN.');
+        end
 
     end
 end
@@ -401,14 +431,12 @@ end
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 if flag_do_plots
-    figure(figNum)
-    hold on
-
-    legend('Interpreter','none','Location','best');
-    box on
-
-    xlabel('x [m]');
-    ylabel('y [m]');
+    figHandle = figure(figNum);
+    axesHandle = gca(figHandle);
+    hold(axesHandle,'on');
+    box(axesHandle,'on');
+    xlabel(axesHandle,'x [m]');
+    ylabel(axesHandle,'y [m]');
 
     % Plot polytopes
     plotFormat.Color = 'blue';
@@ -421,12 +449,17 @@ if flag_do_plots
     set(h, 'HandleVisibility', 'off');
 
     % Plot path through field
-    plot(startPointData(1), startPointData(2), 'gx','linewidth',2, 'DisplayName', 'Start')
-    plot(finishPointData(1), finishPointData(2), 'rx','linewidth',2, 'DisplayName', 'Finish')
+    plot(axesHandle, startPointData(1), startPointData(2), 'gx','linewidth',2, 'DisplayName', 'Start');
+    plot(axesHandle, finishPointData(1), finishPointData(2), 'rx','linewidth',2, 'DisplayName', 'Finish');
 
-    % Plot the results
-    plot(route(:,1),route(:,2),'.-','Color', [1 0 1], 'MarkerSize', 30, 'LineWidth', 3, 'DisplayName', 'Route');
-
+    % Plot the results. The route is empty when the finish cannot be
+    % reached: then there is nothing to draw, and the title says so
+    if ~isempty(route)
+        plot(axesHandle, route(:,1),route(:,2),'.-','Color', [1 0 1], 'MarkerSize', 30, 'LineWidth', 3, 'DisplayName', 'Route');
+    else
+        title(axesHandle, 'No route found');
+    end
+    legend(axesHandle,'Interpreter','none','Location','best');
 
 end
 
