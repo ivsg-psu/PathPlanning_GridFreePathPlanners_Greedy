@@ -229,6 +229,7 @@ for any function to view function details.
    | 2 | Plan a route through a field of many obstacles | [manyObstacles](Documents/Documentation_Greedy_DemoExplanation_manyObstacles.md) |
    | 3 | See when the greedy route is not the shortest | [notShortest](Documents/Documentation_Greedy_DemoExplanation_notShortest.md) |
    | 4 | Plan a route around an obstacle with a notch | [concaveObstacle](Documents/Documentation_Greedy_DemoExplanation_concaveObstacle.md) |
+   | 5 | Compare the old and the new planner | [oldAndNew](Documents/Documentation_Greedy_DemoExplanation_oldAndNew.md) |
 
 2. After running the main script to define the included directories for utility functions, one can then navigate to the Functions directory and run any of the functions or scripts there as well. All functions for this library are found in the Functions sub-folder. Run any of the various test scripts; each can work as a stand-alone script.
 

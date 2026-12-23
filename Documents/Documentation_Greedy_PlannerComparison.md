@@ -6,7 +6,7 @@
 
 ## Review now
 
-- Q012, below: what to do with the old planner.
+- Nothing waiting: Q012 is answered (see the Change log).
 
 ## 1. The picture
 
@@ -51,10 +51,9 @@ Claude ran both planners hidden in MATLAB R2025b, with the libraries `script_dem
 
 ### Question list
 
-**Q012** What should become of the old planner, `fcn_Greedy_greedyPlanner_OLD`? The demos do not use it now; only the planner's test script calls it, for a comparison.
-- (A) *Recommended.* Leave the demos with the new planner only. The old file and the test's comparison stay.
-- (B) Put the comparison back into the demos, on a map where the old planner works.
+(none)
 
 ## Change log
 
 - 2026-12-23, Claude: first version.
+- 2026-12-23 04:49, Sean Brennan, Q012 (should the demos show only the new planner, or the old one beside it as well?): "B: Show both". Claude added demo 5, `script_demo_Greedy_oldAndNew`, on the maps from points 40, 80 and 160 above, where the old planner finishes.

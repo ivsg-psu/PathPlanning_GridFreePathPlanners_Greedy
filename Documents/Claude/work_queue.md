@@ -1,5 +1,5 @@
 # Work queue: Greedy   (updated 2026-12-23)
-Next IDs: Q016 · S001 · W007 · D008 · T002 · B003 · L001 · R001
+Next IDs: Q016 · S001 · W007 · D009 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,11 +14,11 @@ Next IDs: Q016 · S001 · W007 · D008 · T002 · B003 · L001 · R001
 - **the template**: the Errata_MATLAB_Templates repo, whose layout every IVSG repo follows.
 
 ## Priorities
-*As of: 2026-12-23 04:41*
+*As of: 2026-12-23 04:54*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Sean has watched the four demos and is happy with how they look
-*The main demo now opens a menu of four demos. Claude played them hidden and checked every panel's picture and numbers. Nobody has yet seen them on a screen.*
+### #1 Sean has watched the five demos and is happy with how they look
+*The main demo now opens a menu of five demos. The fifth shows the old planner beside the new one, as Sean chose. Claude played them hidden and checked every panel's picture and numbers. Nobody has yet seen them on a screen.*
 - **Status:** Now
 - **Goal:** G1
 - **What:** Run the demo menu once and judge the look, the pace and the wording. The steps are under "Tests to run".
@@ -27,10 +27,10 @@ Next IDs: Q016 · S001 · W007 · D008 · T002 · B003 · L001 · R001
 - **Then:** Claude fixes what Sean notes; then the branch is ready to merge.
 - **Next by:** Sean
 - **Next:** Run T001.
-- **Sean's part:** Light: watch four demos, about 25 s each
+- **Sean's part:** Light: watch five demos, about 25 s each
 - **Duration:** Claude 5 min for fixes, Sean 10 min
 - **Can start:** now
-- **As of:** 2026-12-23 04:41
+- **As of:** 2026-12-23 04:54
 - **ID:** T001
 
 ### #2 The template update is on main
@@ -88,13 +88,12 @@ Next IDs: Q016 · S001 · W007 · D008 · T002 · B003 · L001 · R001
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
 ### Questions
 *Self-contained: files, items, options (recommended first), what each leads to.*
-- **Q012** What should become of the old planner, `fcn_Greedy_greedyPlanner_OLD`? The demos no longer use it. (A) Leave the demos with the new planner only; the old file and the test's comparison stay. (B) Put the comparison back into the demos. The picture Sean asked for: `Documents/Documentation_Greedy_PlannerComparison.md`.
 - **Q015** May Claude remove three leftover files from the repo (git history keeps them): `Documents/LapsLibrary.pptx` (not opened; its name is another repo's), `Images/fcn_Greedy_greedyPlanner.fig` (nothing links to it), and `script_test_fcn_Greedy_all_stdout.txt` (a test log that grows at each full test run)? (A) Remove all three. (B) Remove only the first two; keep the log. (C) Keep all.
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
 - **T001** The demo menu, on screen. Code has checked that it runs and that its numbers are right; Sean judges the look.
-  - In MATLAB: `close all; clear functions; clc`, open `script_demo_Greedy.m` from this repo and press Run. Then click demos 1 to 4.
+  - In MATLAB: `close all; clear functions; clc`, open `script_demo_Greedy.m` from this repo and press Run. Then click demos 1 to 5.
   - Is each demo clear to someone who has not seen the planner before?
   - Is the pace right, and are the cost labels readable where they sit close together (demo 1, panels 4 and 5)?
 

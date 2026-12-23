@@ -46,3 +46,8 @@ Affects: W001, W002, W004.
 The hidden test of the demo may download the libraries it lists from GitHub into Utilities.  ← Q014 A
 Why: it tests the first-run install that a new user sees.
 Affects: W004, Utilities/ (git-ignored), Installer/.
+
+## D008 · 2026-12-23 04:49 ET · Sean Brennan
+"B: Show both": the demos show the old planner beside the new one.  ← Q012 B (ends the condition in D006)
+Why: not stated.
+Affects: DemoScripts/script_demo_Greedy_oldAndNew.m (demo 5), T001.

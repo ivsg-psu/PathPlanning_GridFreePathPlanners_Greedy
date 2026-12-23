@@ -188,6 +188,7 @@ demoList = {
 	'script_demo_Greedy_manyObstacles',   'Plan a route through a field of many obstacles',          'about 25 s';
 	'script_demo_Greedy_notShortest',     'See when the greedy route is not the shortest',           'about 15 s';
 	'script_demo_Greedy_concaveObstacle', 'Plan a route around an obstacle with a notch',            'about 25 s';
+	'script_demo_Greedy_oldAndNew',       'Compare the old and the new planner',                     'about 20 s';
 	};
 
 if flagShowDemoMenu

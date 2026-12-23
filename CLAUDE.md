@@ -27,11 +27,11 @@
 - One function's tests: `script_test_fcn_Greedy_<name>`, after the demo has run once in the same MATLAB session. (all four run by Claude, 2026-12-23)
 - Full test suite: `script_test_all_functions` from the repo root, after the same setup. It appends its log to `script_test_fcn_Greedy_all_stdout.txt`, a tracked file. (source: that file; Claude has not run it)
 - Release check (slow): the section "Check if repo is ready for release" in `script_demo_Greedy.m`. (Claude has not run it)
-- Hidden demo test: `setenv('MATLABFLAG_GREEDY_DEMO_MENU_RESPONSES','1|2|3|4|q')`, then the demo.
+- Hidden demo test: `setenv('MATLABFLAG_GREEDY_DEMO_MENU_RESPONSES','1|2|3|4|5|q')`, then the demo.
 
 ## Layout (only what differs from the profile's standard)
 - The repo follows the IVSG template; its release is on the `IVSG template release` line of `script_demo_Greedy.m`.
-- `Functions/`: one planner; its earlier version `fcn_Greedy_greedyPlanner_OLD.m`, which only the planner's test script calls (Q012); and three demo helpers copied from the Templates repo (`fcn_Greedy_demoPanels`, `_demoMenu`, `_demoIcon`: a fix goes to Templates, not here).
+- `Functions/`: one planner; its earlier version `fcn_Greedy_greedyPlanner_OLD.m`, which demo 5 and the planner's test script call, for comparison (Sean, Q012 B, 2026-12-23); and three demo helpers copied from the Templates repo (`fcn_Greedy_demoPanels`, `_demoMenu`, `_demoIcon`: a fix goes to Templates, not here).
 - `Data/`: only `README_DATA.md`, an unfilled template. (source: file listing; that file)
 - `Utilities/`: created by the installer to hold the dependency libraries; git-ignored. (source: `Installer/fcn_DebugTools_autoInstallRepos.m`:21-26; `.gitignore`)
 
@@ -66,4 +66,4 @@
 - The returned `cost` is the route's length, not the sum of `cGraph` costs. With no route, `cost` and `route` are empty.
 - A visibility graph is not a cost graph: its 0 for "blocked" would read as a free move.
 - For an obstacle with a notch, tell both libraries: MapGen's `is_nonconvex` = 1 (it stops with an error otherwise) and VGraph's `isConcave` = 1.
-- The old planner can fail: it did not finish on two maps with a notch, and stopped with an error on one ordinary map. (source: `Documents/Documentation_Greedy_PlannerComparison.md`)
+- The old planner can fail: it did not finish on two maps with a notch, and stopped with an error on one ordinary map. So demo 5's maps are fixed: run any new map with a time limit. (source: `Documents/Documentation_Greedy_PlannerComparison.md`)
