@@ -38,18 +38,9 @@
 %   % Greedy_v2025_11_22
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - Moved to IVSG template release v1.8
-%   % * The libraries are listed in dependencies.json
-%   % * A menu of demos, in DemoScripts, replaces the example that was in
-%   %   % this script. Each demo plays as panels a reader can step through,
-%   %   % and has an explanation file in Documents
-%   % * Running this script no longer replaces text in the repo's files, or
-%   %   % saves over the pictures in Images
-% - Added fcn_Greedy_demoMenu, fcn_Greedy_demoPanels, fcn_Greedy_demoIcon,
-%   % copied from the Templates repo
-% - In fcn_Greedy_greedyPlanner
-%   % * Input checks use MATLAB's own functions, not DebugTools
-%   % * Plotting no longer stops with an error when there is no route
+% - IVSG template v1.8, with a menu of demos: see README.md, "Release
+%   % notes", release
+%   % Greedy_v2026_12_24
 
 % TO-DO:
 %

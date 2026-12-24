@@ -61,3 +61,18 @@ Affects: W005, .gitignore (the test log is now ignored).
 "Please hold merge requests until tomorrow. Continue in unattended mode hereafter."
 Why: not stated.
 Affects: W004 (no merge request before 2026-12-24).
+
+## D011 · 2026-12-24 02:40 ET · Sean Brennan
+"Sean reviewed demos for Card #1 - these pass."  ← T001
+Why: Sean watched the five demos on screen.
+Affects: T001 (closed), W004.
+
+## D012 · 2026-12-24, about 02:42 ET · Sean Brennan
+Greedy keeps listing PathClass until Sean publishes a new MapGen release; Claude removes and tests it afterwards.  ← Q016 A
+Why: without it, a new user's install lacks PathClass and MapGen cannot make its maps.
+Affects: W006, dependencies.json, README.md.
+
+## D013 · 2026-12-24, about 02:42 ET · Sean Brennan
+The release is prepared inside this merge, named Greedy_v2026_12_24. Claude may run the DebugTools release check, fix what it finds in Greedy's own files, commit and push on claude/2026-12-20-kit-add. Sean merges and publishes.  ← Q017 A, Q018 A
+Why: one merge is enough, and Sean is away while Claude works.
+Affects: W004, README.md, script_demo_Greedy.m.

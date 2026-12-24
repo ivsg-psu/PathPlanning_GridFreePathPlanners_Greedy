@@ -1,5 +1,5 @@
-# Work queue: Greedy   (updated 2026-12-23)
-Next IDs: Q016 · S001 · W007 · D011 · T002 · B003 · L001 · R001
+# Work queue: Greedy   (updated 2026-12-24)
+Next IDs: Q019 · S001 · W007 · D014 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,44 +14,27 @@ Next IDs: Q016 · S001 · W007 · D011 · T002 · B003 · L001 · R001
 - **the template**: the Errata_MATLAB_Templates repo, whose layout every IVSG repo follows.
 
 ## Priorities
-*As of: 2026-12-23 05:05*
+*As of: 2026-12-24 02:45*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Sean has watched the five demos and is happy with how they look
-*The main demo now opens a menu of five demos. The fifth shows the old planner beside the new one, as Sean chose. Claude played them hidden and checked every panel's picture and numbers. Nobody has yet seen them on a screen.*
+### #1 The template update is on main, and released
+*The repo was moved to template v1.8 on the branch `claude/2026-12-20-kit-add`, together with the Claude setup files. Sean watched the five demos and passed them. The release notes are in the README, and the DebugTools release check has been run.*
 - **Status:** Now
 - **Goal:** G1
-- **What:** Run the demo menu once and judge the look, the pace and the wording. The steps are under "Tests to run".
-- **Why:** The demos are the first thing a new user sees, and only a person can judge whether they are clear.
-- **How:** `script_demo_Greedy`, then click each demo.
-- **Then:** Claude fixes what Sean notes; then the branch is ready to merge.
-- **Next by:** Sean
-- **Next:** Run T001.
-- **Sean's part:** Light: watch five demos, about 25 s each
-- **Duration:** Claude 5 min for fixes, Sean 10 min
-- **Can start:** now
-- **As of:** 2026-12-23 04:54
-- **ID:** T001
-
-### #2 The template update is on main
-*The repo was moved to template v1.8 on the branch `claude/2026-12-20-kit-add`, together with the Claude setup files. It is pushed, not merged. Sean, 2026-12-23: "Please hold merge requests until tomorrow."*
-- **Status:** Waiting
-- **Goal:** G1
-- **What:** Merge the branch, then publish a release, so that other repos get the new planner file.
+- **What:** Merge the branch, then publish the release `Greedy_v2026_12_24`, so that other repos get the new planner file.
 - **Why:** Other repos install a library's newest release, not its branch or `main`.
-- **How:** Claude posts the merge request; after the merge, Claude writes the release notes for Sean to publish.
-- **Then:** Repos that use Greedy pick up the release at their next demo run.
-- **Next by:** Claude
-- **Next:** Post the merge request on 2026-12-24 or later, once T001 is done.
-- **Sean's part:** Light: review and merge the pull request, publish the release
-- **Duration:** Claude 5 min, Sean 15 min
-- **Can start:** 2026-12-24
-- **Waits on:** the date, and T001
-- **As of:** 2026-12-23 05:05
+- **How:** Sean opens the pull request, pastes the merge message Claude posted in the chat, and merges; then Sean pastes the release notes into GitHub's "Draft a new release".
+- **Then:** Repos that use Greedy pick up the release at their next demo run. Claude starts its next work on a new branch.
+- **Next by:** Sean
+- **Next:** Review and merge the pull request, then publish the release.
+- **Sean's part:** Light: review, merge, publish
+- **Duration:** Claude 0 min, Sean 15 min
+- **Can start:** now
+- **As of:** 2026-12-24 02:45
 - **ID:** W004
 
-### #3 Greedy lists only the libraries it uses itself
-*MapGen needs PathClass, but MapGen's release of 2025-11-21 does not say so, so Greedy lists PathClass for it. MapGen's own repo already has the list; it is not in a release yet.*
+### #2 Greedy lists only the libraries it uses itself
+*MapGen needs PathClass, but MapGen's release of 2025-11-21 does not say so, so Greedy lists PathClass for it. MapGen's own repo already has the list; on 2026-12-24 at 2:43 AM the newest release was still the one of 2025-11-21. Sean chose to keep PathClass until MapGen's next release.*
 - **Status:** Waiting
 - **Goal:** G1
 - **What:** Take PathClass out of `dependencies.json`, the README and the comment in `script_demo_Greedy.m`.
@@ -64,7 +47,7 @@ Next IDs: Q016 · S001 · W007 · D011 · T002 · B003 · L001 · R001
 - **Duration:** Claude 5 min
 - **Can start:** after MapGen's next release
 - **Waits on:** a MapGen release newer than 2025-11-21
-- **As of:** 2026-12-23 04:41
+- **As of:** 2026-12-24 02:45
 - **ID:** W006
 
 ## Waiting on the user
@@ -75,10 +58,7 @@ Next IDs: Q016 · S001 · W007 · D011 · T002 · B003 · L001 · R001
 
 ### Tests to run
 *T-step ranges and the design file they are in.*
-- **T001** The demo menu, on screen. Code has checked that it runs and that its numbers are right; Sean judges the look.
-  - In MATLAB: `close all; clear functions; clc`, open `script_demo_Greedy.m` from this repo and press Run. Then click demos 1 to 5.
-  - Is each demo clear to someone who has not seen the planner before?
-  - Is the pace right, and are the cost labels readable where they sit close together (demo 1, panels 4 and 5)?
+- (none)
 
 ## Bugs (open)
 *Full B-items are kept here until closed (skill debugging).*
@@ -96,6 +76,7 @@ Next IDs: Q016 · S001 · W007 · D011 · T002 · B003 · L001 · R001
 **W002: README claims that did not match the code** (found 2026-12-22, all fixed 2026-12-23): the demo's name; the repo's address and title; "installs only the first time"; "usually" the last two points; "every function has a test script"; the "point and patch association" line. The MATLAB version line and the list of libraries were out of date too, and were corrected.
 
 ## Finished (newest first)
+- 2026-12-24 T001 Sean watched the five demos on screen: "these pass." (D011)
 - 2026-12-23 W005 Three leftover files removed from the repo: a Laps presentation, an unused figure file and the test log (Q015 A). Git now ignores the test log.
 - 2026-12-23 B002 The planner's test case 20001 (an obstacle with a notch) stopped with an error in the released MapGen, which must be told that a notch is meant. Fixed in the test script.
 - 2026-12-23 B001 `fcn_Greedy_greedyPlanner` stopped with an error when asked to plot a map with no route. Fixed; guarded by test case 20003.

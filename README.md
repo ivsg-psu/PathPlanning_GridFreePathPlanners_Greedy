@@ -250,6 +250,20 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 This code is still in development (alpha testing). Releases are listed newest first. The notes of a release in progress are in the revision history of script_demo_Greedy.m, and move here when it is released.
 
+### Greedy_v2026_12_24
+
+2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+
+* Moved to IVSG template release v1.8
+  * The libraries are listed in dependencies.json
+  * A menu of demos, in DemoScripts, replaces the example that was in script_demo_Greedy. Each demo plays as panels a reader can step through, and has an explanation file in Documents
+  * Running script_demo_Greedy no longer replaces text in the repo's files, or saves over the pictures in Images
+* Added fcn_Greedy_demoMenu, fcn_Greedy_demoPanels, fcn_Greedy_demoIcon, copied from the Templates repo
+* In fcn_Greedy_greedyPlanner
+  * Input checks use MATLAB's own functions, not DebugTools
+  * Plotting no longer stops with an error when there is no route
+  * Routes and costs are unchanged
+
 ### Greedy_v2025_11_22
 
 2025_11_22 by Sean Brennan, sbrennan@psu.edu
