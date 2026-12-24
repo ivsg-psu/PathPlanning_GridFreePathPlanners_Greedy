@@ -1,5 +1,5 @@
 # Work queue: Greedy   (updated 2026-12-24)
-Next IDs: Q019 · S001 · W007 · D014 · T002 · B003 · L001 · R001
+Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,7 +14,7 @@ Next IDs: Q019 · S001 · W007 · D014 · T002 · B003 · L001 · R001
 - **the template**: the Errata_MATLAB_Templates repo, whose layout every IVSG repo follows.
 
 ## Priorities
-*As of: 2026-12-24 02:45*
+*As of: 2026-12-24 02:48*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 The template update is on main, and released
@@ -49,6 +49,23 @@ Next IDs: Q019 · S001 · W007 · D014 · T002 · B003 · L001 · R001
 - **Waits on:** a MapGen release newer than 2025-11-21
 - **As of:** 2026-12-24 02:45
 - **ID:** W006
+
+### #3 The demo player's timing test passes every time
+*One test of the demo player, copied from the template, counts how many frames are drawn in 0.3 s. It failed in one of two full test runs on 2026-12-24, and in the first 2 of 10 runs on its own, with no change in the code. The planner and the five demos do not use what it tests.*
+- **Status:** Blocked
+- **Goal:** G1
+- **What:** Make test case 20017 of `script_test_fcn_Greedy_demoPanels` independent of how busy the computer is.
+- **Why:** A test that fails at random hides real failures, and may stop someone at the release check.
+- **How:** The template's owner repo fixes it; Claude then copies the fixed test script here.
+- **Then:** Claude runs the test script and commits it with the next batch.
+- **Next by:** Templates
+- **Next:** Answer request REQ_Greedy_W007.
+- **Sean's part:** Unattended: nothing here
+- **Duration:** Claude 5 min
+- **Can start:** after the fix is in a template release
+- **Waits on:** Templates (REQ_Greedy_W007)
+- **As of:** 2026-12-24 02:48
+- **ID:** W007
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*

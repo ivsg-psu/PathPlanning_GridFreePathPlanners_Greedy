@@ -5,6 +5,6 @@ Running now: nothing
 Next step: after Sean merges the pull request, `git fetch origin`; new work starts on a new claude/ branch from origin/main. If the release is not published yet, post the release notes again.
 Open questions: none
 Waiting on the user: merge the pull request, then publish the release Greedy_v2026_12_24 (W004); publish a new MapGen release (W006)
-Gotchas found this session: see Gotchas in CLAUDE.md. The release check warns that DebugTools and PathClass are listed but not called: expected (the old planner and script_test_all_functions use DebugTools; PathClass is W006).
+Gotchas found this session: see Gotchas in CLAUDE.md. The release check warns that DebugTools and PathClass are listed but not called: expected (the old planner and script_test_all_functions use DebugTools; PathClass is W006). Test case 20017 of the demo player fails now and then (timing; W007, waiting on Templates: REQ_Greedy_W007).
 Commit message ready: none
 Context not carried over: none
