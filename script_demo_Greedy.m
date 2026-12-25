@@ -43,8 +43,8 @@
 %   % Greedy_v2026_12_24
 %
 % 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - In dependencies.json
-%   % * Removed PathClass: MapGen needs it, and now lists it itself
+% - PathClass no longer listed: see README.md, "Release notes", release
+%   % Greedy_v2026_12_25
 
 % TO-DO:
 %

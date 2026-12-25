@@ -76,3 +76,8 @@ Affects: W006, dependencies.json, README.md.
 The release is prepared inside this merge, named Greedy_v2026_12_24. Claude may run the DebugTools release check, fix what it finds in Greedy's own files, commit and push on claude/2026-12-20-kit-add. Sean merges and publishes.  ← Q017 A, Q018 A
 Why: one merge is enough, and Sean is away while Claude works.
 Affects: W004, README.md, script_demo_Greedy.m.
+
+## D014 · 2026-12-25 01:01 ET · Sean Brennan
+"Let's go ahead and release a new version now so that the dependency gets scanned correctly."
+Why: the release of 2026-12-24 still lists PathClass.
+Affects: W008, README.md, script_demo_Greedy.m. Claude named the release Greedy_v2026_12_25, after the date.
