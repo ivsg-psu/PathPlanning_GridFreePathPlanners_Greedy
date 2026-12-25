@@ -252,9 +252,9 @@ This code is still in development (alpha testing). Releases are listed newest fi
 
 ### Greedy_v2026_12_24
 
-2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+2026_12_23 to 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
 
-* Moved to IVSG template release v1.8
+* Moved to IVSG template release v1.10
   * The libraries are listed in dependencies.json
   * A menu of demos, in DemoScripts, replaces the example that was in script_demo_Greedy. Each demo plays as panels a reader can step through, and has an explanation file in Documents
   * Running script_demo_Greedy no longer replaces text in the repo's files, or saves over the pictures in Images

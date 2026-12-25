@@ -9,7 +9,7 @@
 % sbrennan@psu.edu
 %
 % IVSG template: main demo v1.9 (2026-12-23)
-% IVSG template release: v1.8 (2026-12-23)
+% IVSG template release: v1.10 (2026-12-24)
 %
 % The purpose of the code is to demonstrate an implementation of the Greedy
 % path planner. Given a map of obstacles, a start and a finish, the planner
@@ -38,7 +38,7 @@
 %   % Greedy_v2025_11_22
 %
 % 2026_12_23 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
-% - IVSG template v1.8, with a menu of demos: see README.md, "Release
+% - IVSG template v1.10, with a menu of demos: see README.md, "Release
 %   % notes", release
 %   % Greedy_v2026_12_24
 
