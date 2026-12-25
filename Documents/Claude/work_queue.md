@@ -1,5 +1,5 @@
 # Work queue: Greedy   (updated 2026-12-25)
-Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
+Next IDs: Q019 · S001 · W009 · D015 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
 ## Goals
@@ -14,10 +14,24 @@ Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
 - **the template**: the Errata_MATLAB_Templates repo, whose layout every IVSG repo follows.
 
 ## Priorities
-*As of: 2026-12-25 00:59*
+*As of: 2026-12-25 01:01*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-- (no open cards)
+### #1 Greedy's newest release lists only the libraries it uses itself
+*The release of 2026-12-24 still lists PathClass, which MapGen now lists itself. `main` has the shorter list; Sean asked for a new release so that the dependency is scanned correctly. The release notes are in the README, on the branch `claude/2026-12-25-records`.*
+- **Status:** Now
+- **Goal:** G1
+- **What:** Merge the branch, then publish the release `Greedy_v2026_12_25`.
+- **Why:** Installers and scans read a library's newest release, not its `main`.
+- **How:** Sean pastes the merge message, then the release notes, both posted in the chat.
+- **Then:** Claude confirms the release on GitHub and closes this card.
+- **Next by:** Sean
+- **Next:** Merge the pull request, then publish the release.
+- **Sean's part:** Light: merge and publish
+- **Duration:** Claude 0 min, Sean 5 min
+- **Can start:** now
+- **As of:** 2026-12-25 01:01
+- **ID:** W008
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*

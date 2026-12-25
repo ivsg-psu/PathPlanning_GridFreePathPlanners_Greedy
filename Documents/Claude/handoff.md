@@ -1,10 +1,10 @@
-# Handoff — 2026-12-25 00:59 ET
-Was doing: nothing is open. W006 (PathClass off Greedy's list) is on main (d3c170f). The last release is Greedy_v2026_12_24. This record is on branch claude/2026-12-25-records, not merged; it can go with the next batch.
+# Handoff — 2026-12-25 01:01 ET
+Was doing: W008, a new release, Greedy_v2026_12_25, whose dependencies.json no longer lists PathClass. The notes are in the README, on branch claude/2026-12-25-records; the merge message and release notes were posted in the chat.
 Files touched (uncommitted): see `git status`. CLAUDE.local.md is git-ignored and never committed.
 Running now: nothing
-Next step: whatever Sean asks next, on this branch. At the next release, the entry of 2026_12_25 in script_demo_Greedy.m's revision history moves to the README.
+Next step: after Sean merges and publishes, `git fetch origin`, check `gh release list`, and close W008 on a new claude/ branch from origin/main.
 Open questions: none
-Waiting on the user: nothing
+Waiting on the user: merge the pull request for claude/2026-12-25-records, then publish Greedy_v2026_12_25 (W008)
 Gotchas found this session: see Gotchas in CLAUDE.md. A demo run replaces libraries in Utilities when a newer release is out, so do not run it beside tests that use them.
 Commit message ready: none
 Context not carried over: none

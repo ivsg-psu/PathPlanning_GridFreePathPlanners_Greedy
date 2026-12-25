@@ -250,6 +250,13 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 This code is still in development (alpha testing). Releases are listed newest first. The notes of a release in progress are in the revision history of script_demo_Greedy.m, and move here when it is released.
 
+### Greedy_v2026_12_25
+
+2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+
+* In dependencies.json
+  * Removed PathClass: MapGen needs it, and now lists it itself (from release MapGenClass_v2026_12_24)
+
 ### Greedy_v2026_12_24
 
 2026_12_23 to 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
