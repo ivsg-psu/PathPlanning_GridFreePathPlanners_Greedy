@@ -41,6 +41,10 @@
 % - IVSG template v1.10, with a menu of demos: see README.md, "Release
 %   % notes", release
 %   % Greedy_v2026_12_24
+%
+% 2026_12_25 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+% - In dependencies.json
+%   % * Removed PathClass: MapGen needs it, and now lists it itself
 
 % TO-DO:
 %
@@ -83,8 +87,8 @@ repoSettings.FlagClassRepo = false;
 
 % Dependencies: the GitHub repos this repo needs are listed in the file
 % dependencies.json at the repo root, not here (see README.md,
-% "Dependencies"). PathClass is listed for MapGen, whose release of
-% 2025_11_21 does not yet list the libraries it needs.
+% "Dependencies"). Each library lists its own needs the same way, and the
+% installer adds them.
 
 
 %% Settings for installed libraries (EDIT HERE)

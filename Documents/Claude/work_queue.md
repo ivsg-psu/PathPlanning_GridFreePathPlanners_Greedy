@@ -1,4 +1,4 @@
-# Work queue: Greedy   (updated 2026-12-24)
+# Work queue: Greedy   (updated 2026-12-25)
 Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
 <!-- Kit v0.9. The kit's startup hook shows Claude this file from the top down to the Item notes, Finished or Done section, each line cut at about 260 characters: keep the important parts near the top, and every card shown (the start-up text ends with "cut for length" when it is not; long sections go below Item notes). The priorities are cards: skill session-handoff and its cards.md (template, fields, rules; Kit W084). Claude updates the ID ledger in the same edit that assigns an ID. -->
 
@@ -14,24 +14,23 @@ Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
 - **the template**: the Errata_MATLAB_Templates repo, whose layout every IVSG repo follows.
 
 ## Priorities
-*As of: 2026-12-24 23:07*
+*As of: 2026-12-25 00:53*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
 ### #1 Greedy lists only the libraries it uses itself
-*MapGen needs PathClass, but MapGen's release of 2025-11-21 does not say so, so Greedy lists PathClass for it. MapGen's own repo already has the list; on 2026-12-24 at 2:43 AM the newest release was still the one of 2025-11-21. Sean chose to keep PathClass until MapGen's next release.*
-- **Status:** Waiting
+*MapGen's release of 2026-12-24 now says that it needs PathClass, so Greedy no longer lists PathClass for it. A hidden install into an empty folder worked, and the demos' routes did not change. The change is on the branch `claude/2026-12-24-records`, not merged.*
+- **Status:** Now
 - **Goal:** G1
-- **What:** Take PathClass out of `dependencies.json`, the README and the comment in `script_demo_Greedy.m`.
+- **What:** Merge the branch.
 - **Why:** The template's rule is that each library lists its own needs, so a change in one place is enough.
-- **How:** After MapGen's next release, remove the entry, delete nothing else, and run the demos hidden.
-- **Then:** Claude commits it with the next batch.
-- **Next by:** MapGenClassLibrary
-- **Next:** Publish a release that includes its `dependencies.json`.
-- **Sean's part:** Unattended: nothing here; Sean publishes MapGen's release
-- **Duration:** Claude 5 min
-- **Can start:** after MapGen's next release
-- **Waits on:** a MapGen release newer than 2025-11-21
-- **As of:** 2026-12-24 02:45
+- **How:** Sean opens the pull request and pastes the merge message Claude posted in the chat. No release is needed: the released version works too.
+- **Then:** Nothing more is open; the change goes out with Greedy's next release.
+- **Next by:** Sean
+- **Next:** Review and merge the pull request.
+- **Sean's part:** Light: review and merge
+- **Duration:** Claude 0 min, Sean 5 min
+- **Can start:** now
+- **As of:** 2026-12-25 00:53
 - **ID:** W006
 
 ## Waiting on the user

@@ -1,10 +1,10 @@
-# Handoff — 2026-12-24 23:07 ET
-Was doing: W004 is finished: template v1.10 with a menu of five demos is on main (d8470c6) and released as Greedy_v2026_12_24. This record is on branch claude/2026-12-24-records, not merged; it can go with the next batch.
+# Handoff — 2026-12-25 00:53 ET
+Was doing: W006, PathClass taken out of dependencies.json, the README and script_demo_Greedy.m, now that MapGen's release of 2026-12-24 lists it itself; done, on branch claude/2026-12-24-records, waiting for Sean's merge. A hidden install into an empty folder worked, with all five demos.
 Files touched (uncommitted): see `git status`. CLAUDE.local.md is git-ignored and never committed.
 Running now: nothing
-Next step: when MapGen has a release newer than 2025-11-21, take PathClass out of dependencies.json, the README and the comment in script_demo_Greedy.m, on this branch, and run the demos hidden (W006).
+Next step: after Sean merges, `git fetch origin` and close W006. New work starts on a new claude/ branch from origin/main. The entry of 2026_12_25 in script_demo_Greedy.m's revision history moves to the README at the next release.
 Open questions: none
-Waiting on the user: publish a new MapGen release, from MapGen's own session (W006)
-Gotchas found this session: see Gotchas in CLAUDE.md. The release check warns that DebugTools and PathClass are listed but not called: expected (the old planner and script_test_all_functions use DebugTools; PathClass is W006). A demo run replaces libraries in Utilities when a newer release is out, so do not run it beside tests that use them.
+Waiting on the user: merge the pull request for claude/2026-12-24-records (W006)
+Gotchas found this session: see Gotchas in CLAUDE.md. A demo run replaces libraries in Utilities when a newer release is out, so do not run it beside tests that use them.
 Commit message ready: none
 Context not carried over: none
