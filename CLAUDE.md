@@ -27,7 +27,7 @@
 - One function's tests: `script_test_fcn_Greedy_<name>`, after the demo has run once in the same MATLAB session. (all four run by Claude, 2026-12-23)
 - Full test suite: `script_test_all_functions` from the repo root, after the same setup. About 90 s. It writes its log to `script_test_fcn_Greedy_all_stdout.txt`, which git ignores. (run hidden by Claude, 2026-12-23)
 - The suite runs each `%%` section of a test script on its own, so every test case must make its own variables: a script that passes when run whole can still fail there.
-- Release check (about 2 min; it runs the full test suite too): the section "Check if repo is ready for release" in `script_demo_Greedy.m`. It warns that DebugTools and PathClass are listed but not called; both are expected (see W006 for PathClass). (run hidden by Claude, 2026-12-24)
+- Release check (about 2 min; it runs the full test suite too): the section "Check if repo is ready for release" in `script_demo_Greedy.m`. It warns that DebugTools is listed but not called; this is expected (only `script_test_all_functions` and the old planner call it). (run hidden by Claude, 2026-12-24)
 - Hidden demo test: `setenv('MATLABFLAG_GREEDY_DEMO_MENU_RESPONSES','1|2|3|4|5|q')`, then the demo.
 
 ## Layout (only what differs from the profile's standard)
@@ -52,7 +52,7 @@
 - Errata_Tutorials_DebugTools: installer and path setup; also called by `script_test_all_functions` and the old planner.
 - PathPlanning_MapTools_MapGenClassLibrary: makes and plots the obstacle maps.
 - PathPlanning_GridFreePathPlanners_VGraph: point table, visibility graph and cost graph.
-- PathPlanning_PathTools_PathClassLibrary: needed by MapGen, not by this repo's own code (W006).
+- PathPlanning_PathTools_PathClassLibrary: needed by MapGen, which lists it itself; not by this repo's own code.
 - BoundedAStar holds an older copy of this planner, and asked about it (W003).
 
 ## Glossary

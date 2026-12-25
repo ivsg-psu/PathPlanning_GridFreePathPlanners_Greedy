@@ -144,7 +144,7 @@ The following are the top level directories within the repository:
 
 * [PathPlanning_GridFreePathPlanners_VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) - the VGraph library calculates the visibilty graph of a map: <https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph>
 
-* [PathPlanning_PathTools_PathClassLibrary](https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary) - the Path library contains tools used to find intersections with line segments. The MapGen library uses them to make its maps. The repo can be found at: <https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary>
+These libraries need others in turn (MapGen uses the Path library, for example); the installer adds those too.
 
 The list is in the file dependencies.json at the root of the repo; its format is described in the [Errata_MATLAB_Templates](https://github.com/ivsg-psu/Errata_MATLAB_Templates) repo. Upon running the demonstration code, dependencies are automatically updated and installed in a folder called "Utilities" under the root folder.
 

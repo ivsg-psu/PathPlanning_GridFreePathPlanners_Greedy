@@ -6,9 +6,6 @@
    "URL": "https://github.com/ivsg-psu/PathPlanning_MapTools_MapGenClassLibrary",
    "Subfolders": ["Functions", "testFixtures", "GridMapGen"],
    "Prefix": "MapGen"},
-  {"Name": "PathClass",
-   "URL": "https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary",
-   "Subfolders": ["Functions", "Data"]},
   {"Name": "VGraph",
    "URL": "https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph",
    "Subfolders": ["Functions", "Data"]}
