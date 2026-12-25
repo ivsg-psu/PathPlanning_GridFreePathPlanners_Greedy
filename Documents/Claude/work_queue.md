@@ -14,24 +14,10 @@ Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
 - **the template**: the Errata_MATLAB_Templates repo, whose layout every IVSG repo follows.
 
 ## Priorities
-*As of: 2026-12-25 00:53*
+*As of: 2026-12-25 00:59*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 Greedy lists only the libraries it uses itself
-*MapGen's release of 2026-12-24 now says that it needs PathClass, so Greedy no longer lists PathClass for it. A hidden install into an empty folder worked, and the demos' routes did not change. The change is on the branch `claude/2026-12-24-records`, not merged.*
-- **Status:** Now
-- **Goal:** G1
-- **What:** Merge the branch.
-- **Why:** The template's rule is that each library lists its own needs, so a change in one place is enough.
-- **How:** Sean opens the pull request and pastes the merge message Claude posted in the chat. No release is needed: the released version works too.
-- **Then:** Nothing more is open; the change goes out with Greedy's next release.
-- **Next by:** Sean
-- **Next:** Review and merge the pull request.
-- **Sean's part:** Light: review and merge
-- **Duration:** Claude 0 min, Sean 5 min
-- **Can start:** now
-- **As of:** 2026-12-25 00:53
-- **ID:** W006
+- (no open cards)
 
 ## Waiting on the user
 *Only what is still undecided or untested; answered items come off as soon as they are read. A BUG answer closes the test and the fix becomes a card.*
@@ -59,6 +45,7 @@ Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
 **W002: README claims that did not match the code** (found 2026-12-22, all fixed 2026-12-23): the demo's name; the repo's address and title; "installs only the first time"; "usually" the last two points; "every function has a test script"; the "point and patch association" line. The MATLAB version line and the list of libraries were out of date too, and were corrected.
 
 ## Finished (newest first)
+- 2026-12-25 W006 Greedy lists only the libraries it uses itself: PathClass is gone from its list, since MapGen's release of 2026-12-24 lists it. On `main` (pull request 2, `d3c170f`); it goes out with Greedy's next release.
 - 2026-12-24 W004 The template update (v1.10, with a menu of five demos) is on `main` (pull request 1, `d8470c6`) and released as `Greedy_v2026_12_24`.
 - 2026-12-24 W007 The demo player's timing test no longer fails on a busy computer: the fixed player and test were copied from Templates (release Templates_2026_12_24b). 10 of 10 repeats pass; before, 8 of 10. This also brings the repo to template v1.10.
 - 2026-12-24 T001 Sean watched the five demos on screen: "these pass." (D011)
