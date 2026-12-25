@@ -14,26 +14,10 @@ Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
 - **the template**: the Errata_MATLAB_Templates repo, whose layout every IVSG repo follows.
 
 ## Priorities
-*As of: 2026-12-24 22:58*
+*As of: 2026-12-24 23:07*
 *One card per open W- or T-item, ranked in the user's order (#1 first). Status is Now, Waiting, Paused, Blocked or Someday; Next by is the user's first name, Claude, or a repo. Fields and rules: skill session-handoff, cards.md.*
 
-### #1 The template update is on main, and released
-*The repo was moved to template v1.10 on the branch `claude/2026-12-20-kit-add`, together with the Claude setup files. Sean watched the five demos and passed them. The release notes are in the README, and the DebugTools release check has been run.*
-- **Status:** Now
-- **Goal:** G1
-- **What:** Merge the branch, then publish the release `Greedy_v2026_12_24`, so that other repos get the new planner file.
-- **Why:** Other repos install a library's newest release, not its branch or `main`.
-- **How:** Sean opens the pull request, pastes the merge message Claude posted in the chat, and merges; then Sean pastes the release notes into GitHub's "Draft a new release".
-- **Then:** Repos that use Greedy pick up the release at their next demo run. Claude starts its next work on a new branch.
-- **Next by:** Sean
-- **Next:** Review and merge the pull request, then publish the release.
-- **Sean's part:** Light: review, merge, publish
-- **Duration:** Claude 0 min, Sean 15 min
-- **Can start:** now
-- **As of:** 2026-12-24 22:58
-- **ID:** W004
-
-### #2 Greedy lists only the libraries it uses itself
+### #1 Greedy lists only the libraries it uses itself
 *MapGen needs PathClass, but MapGen's release of 2025-11-21 does not say so, so Greedy lists PathClass for it. MapGen's own repo already has the list; on 2026-12-24 at 2:43 AM the newest release was still the one of 2025-11-21. Sean chose to keep PathClass until MapGen's next release.*
 - **Status:** Waiting
 - **Goal:** G1
@@ -76,6 +60,7 @@ Next IDs: Q019 · S001 · W008 · D014 · T002 · B003 · L001 · R001
 **W002: README claims that did not match the code** (found 2026-12-22, all fixed 2026-12-23): the demo's name; the repo's address and title; "installs only the first time"; "usually" the last two points; "every function has a test script"; the "point and patch association" line. The MATLAB version line and the list of libraries were out of date too, and were corrected.
 
 ## Finished (newest first)
+- 2026-12-24 W004 The template update (v1.10, with a menu of five demos) is on `main` (pull request 1, `d8470c6`) and released as `Greedy_v2026_12_24`.
 - 2026-12-24 W007 The demo player's timing test no longer fails on a busy computer: the fixed player and test were copied from Templates (release Templates_2026_12_24b). 10 of 10 repeats pass; before, 8 of 10. This also brings the repo to template v1.10.
 - 2026-12-24 T001 Sean watched the five demos on screen: "these pass." (D011)
 - 2026-12-23 W005 Three leftover files removed from the repo: a Laps presentation, an unused figure file and the test log (Q015 A). Git now ignores the test log.
