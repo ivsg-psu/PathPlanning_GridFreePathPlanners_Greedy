@@ -1,4 +1,4 @@
-# PathPlanning_GridFreePlanners_Greedy
+# PathPlanning_GridFreePathPlanners_Greedy
 
 <!--
 The following template is based on:
@@ -12,11 +12,11 @@ Search for this, and you will find!
     <img src="images/logo.png" alt="Logo" width="80" height="80">
   </a> -->
 
-  <h2 align="center"> PathPlanning_GridFreePlanners_Greedy
+  <h2 align="center"> PathPlanning_GridFreePathPlanners_Greedy
   </h2>
 
   <pre align="center">
-    <img src=".\Images\PathPlanning_GridFreePlanners_Greedy.jpg" alt="main PathPlanning_GridFreePlanners_Greedy picture" width="960" height="540">
+    <img src=".\Images\PathPlanning_GridFreePathPlanners_Greedy.jpg" alt="main PathPlanning_GridFreePathPlanners_Greedy picture" width="960" height="540">
     <font size="-2">Photo by <a href="https://unsplash.com/@hcmorr?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Hanna Morris</a> on <a href="https://unsplash.com/photos/sign-illustration-_XXNjSziZuA?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font>
 </pre>
 
@@ -69,6 +69,7 @@ Search for this, and you will find!
      <li><a href="#examples">Examples</li>
      </ul>
     <li><a href="#license">License</a></li>
+    <li><a href="#release-notes">Release notes</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
 </details>
@@ -84,10 +85,13 @@ Search for this, and you will find!
 
 * Inputs:
   * a cost graph, or cGraph which is an NxN matrix of costs to travel from (row) then to (column) one of N points within a map.
-  * a start and finish point. These are usually the 2nd-to-last and last point in the cost grapoh
+  * a table of the N points, whose last two rows are the start and the finish, in that order
 * Outputs
-  * the sequence of points that traverse from the start point to the finish point.
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+  * the sequence of points that traverse from the start point to the finish point, and the length of that route.
+
+The planner is quick and simple, but its route is not always the shortest one: demo 3 of the menu shows when.
+
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
@@ -98,18 +102,18 @@ To get a local copy up and running follow these simple steps.
 
 ### Installation
 
-1. Make sure to run MATLAB 2020b or higher. Why? The "digitspattern" command used in the DebugTools utilities was released late 2020 and this is used heavily in the Debug routines. If debugging is shut off, then earlier MATLAB versions will likely work, and this has been tested back to 2018 releases.
+1. Make sure to run MATLAB R2025b, the release this code is tested on; the demo script warns on any other release. It needs at least R2021a, because the demos use Name=Value inputs.
 
 2. Clone the repo
 
    ```sh
-   git clone https://github.com/ivsg-psu/PathPlanning_GridFreePlanners_Greedy
+   git clone https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Greedy
    ```
 
-3. Run the main code in the root of the folder (script_demo_Greedy.m), this will download the required utilities for this code, unzip the zip files into a Utilities folder (.\Utilities), and update the MATLAB path to include the Utility locations. This install process will only occur the first time. Note: to force the install to occur again, delete the Utilities directory and clear all global variables in MATLAB (type: "clear global *").
-4. Confirm it works! Run script_demo_Greedy. If the code works, the script should run without errors. This script produces numerous example images such as those in this README file.
+3. Run the main code in the root of the folder (script_demo_Greedy.m), this will download the required utilities for this code, unzip the zip files into a Utilities folder (.\Utilities), and update the MATLAB path to include the Utility locations. The first run needs an internet connection. Later runs check GitHub for newer releases of the libraries, and download only those; offline, the ones already installed are used. Note: to force the install to occur again, delete the Utilities directory and run script_demo_Greedy again.
+4. Confirm it works! If the code works, script_demo_Greedy runs without errors, then opens a menu of demos in its own window. Click a demo (or type its number) to watch it; close the menu with its cross button or q.
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
@@ -120,33 +124,31 @@ The following are the top level directories within the repository:
 <ul>
  <li>/Data folder: This is the location where small data files are stored that are used by codes within this repo.</li>
  <li>/Documents folder: Descriptions of the functionality and usage of the various MATLAB functions and scripts in the repository.</li>
- <li>/Functions folder: The majority of the code for the point and patch association functionalities are implemented in this directory. All functions as well as test scripts are provided.</li>
- <li>/Images folder: Contains fig (figure), JPG, and GIF images for use in this README.md.</li>
+ <li>/DemoScripts folder: The demos that the menu of script_demo_Greedy runs. Each plays as panels a reader can step through, and is explained in Documents/Documentation_Greedy_DemoExplanation_&lt;topic&gt;.md.</li>
+ <li>/Functions folder: The greedy planner, the functions that show the demos, and their test scripts.</li>
+ <li>/Images folder: Images used by this README.md and by the documents in /Documents. Rules: Images/README_IMAGES.md.</li>
  <li>/Installer folder: Contains an automated installer function that connects the local MATLAB instance to GitHub repos, installing dependency libraries and setting up workspace path to access these dependent functions.</li>
- <li>/Utilities folder: Dependencies that are utilized but not implemented in this repository are placed in the Utilities directory. These can be single files but are most often folders containing other cloned repositories.</li>
+ <li>/LargeData folder: For data files too large for GitHub. Not part of the repo (it is in .gitignore); there is none now.</li>
+ <li>/Utilities folder: Created by the first run of script_demo_Greedy. Holds the dependencies, one folder per library, named by library and release date. Not part of the repo (it is in .gitignore).</li>
 </ul>
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
 ### Dependencies
 
-* [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - The DebugTools repo is used for the initial automated folder setup, and for input checking and general debugging calls within subfunctions. The repo can be found at: <https://github.com/ivsg-psu/Errata_Tutorials_DebugTools>. This is automatically installed as the first repo by the auto-installer.
+* [Errata_Tutorials_DebugTools](https://github.com/ivsg-psu/Errata_Tutorials_DebugTools) - The DebugTools repo is used for the initial automated folder setup, and by script_test_all_functions and the old planner. The repo can be found at: <https://github.com/ivsg-psu/Errata_Tutorials_DebugTools>. This is automatically installed as the first repo by the auto-installer.
 
 * [PathPlanning_MapTools_MapGenClassLibrary](https://github.com/ivsg-psu/PathPlanning_MapTools_MapGenClassLibrary) - the MapGen library functions that generate test maps. The repo can be found at: <https://github.com/ivsg-psu/PathPlanning_MapTools_MapGenClassLibrary>
 
 * [PathPlanning_GridFreePathPlanners_VGraph](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph) - the VGraph library calculates the visibilty graph of a map: <https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_VGraph>
 
-* [PathPlanning_PathTools_PathClassLibrary](https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary) - the Path library contains tools used to find intersections of the data with particular line segments, which is used to find start/end/excursion locations in the functions. The repo can be found at: <https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary>
+* [PathPlanning_PathTools_PathClassLibrary](https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary) - the Path library contains tools used to find intersections with line segments. The MapGen library uses them to make its maps. The repo can be found at: <https://github.com/ivsg-psu/PathPlanning_PathTools_PathClassLibrary>
 
-* [PathPlanning_PathTools_GetUserInputPath](https://github.com/ivsg-psu/PathPlanning_PathTools_GetUserInputPath) - the GetUserInput library contains simple functions to input points in a sequence. The repo can be found at: <https://github.com/ivsg-psu/PathPlanning_PathTools_GetUserInputPath>
+The list is in the file dependencies.json at the root of the repo; its format is described in the [Errata_MATLAB_Templates](https://github.com/ivsg-psu/Errata_MATLAB_Templates) repo. Upon running the demonstration code, dependencies are automatically updated and installed in a folder called "Utilities" under the root folder.
 
-* [FieldDataCollection_VisualizingFieldData_PlotRoad](https://github.com/ivsg-psu/FieldDataCollection_VisualizingFieldData_PlotRoad) - the PlotRoad library contains useful and advanced plotting tools, particularly useful for showing XY or LLA data. The repo can be found at: <https://github.com/ivsg-psu/FieldDataCollection_VisualizingFieldData_PlotRoad>
-
-Upon running the demonstration code, dependencies are automatically updated and installed in a folder called "Utilities" under the root folder.
-
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
@@ -165,13 +167,21 @@ The function fcn_Greedy_greedyPlanner is the main code of this repo. It calculat
   <!--font size="-2">Photo by <a href="https://unsplash.com/ko/@samuelchenard?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Samuel Chenard</a> on <a href="https://unsplash.com/photos/Bdc8uzY9EPw?utm_source=unsplash&utm_medium=referral&utm_content=creditCopyText">Unsplash</a></font -->
 </pre>
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
 ### Helper Functions
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+#### fcn_Greedy_demoPanels, fcn_Greedy_demoMenu and fcn_Greedy_demoIcon
+
+These show the demos: the player that steps through a demo's panels, the menu window, and the icons on their buttons. They are copies from the Errata_MATLAB_Templates repo.
+
+#### fcn_Greedy_greedyPlanner_OLD
+
+The planner as it was before it was rewritten in November 2025, kept for comparison. It can hang on obstacles with a notch.
+
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
@@ -183,7 +193,7 @@ also link to more resources. -->
 
 ### General Usage
 
-Each of the functions has an associated test script, using the convention
+Each of the functions, except the old planner, has an associated test script, using the convention
 
 ```sh
 script_test_fcn_fcnname
@@ -199,23 +209,31 @@ help fcn_fcnname
 
 for any function to view function details.
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
 ### Examples
 
-1. Run the main script to set up the workspace and demonstrate main outputs, including the figures included here:
+1. Run the main script to set up the workspace and open the menu of demos:
 
    ```sh
-   script_demo_Laps
+   script_demo_Greedy
    ```
 
-    This exercises the main function of this code.
+    This exercises the main function of this code. The demos are:
 
-2. After running the main script to define the included directories for utility functions, one can then navigate to the Functions directory and run any of the functions or scripts there as well. All functions for this library are found in the Functions sub-folder, and each has an associated test script. Run any of the various test scripts; each can work as a stand-alone script.
+   | Demo | What it shows | Explained in |
+   |---|---|---|
+   | 1 | Plan a route around three obstacles, one choice at a time | [planRoute](Documents/Documentation_Greedy_DemoExplanation_planRoute.md) |
+   | 2 | Plan a route through a field of many obstacles | [manyObstacles](Documents/Documentation_Greedy_DemoExplanation_manyObstacles.md) |
+   | 3 | See when the greedy route is not the shortest | [notShortest](Documents/Documentation_Greedy_DemoExplanation_notShortest.md) |
+   | 4 | Plan a route around an obstacle with a notch | [concaveObstacle](Documents/Documentation_Greedy_DemoExplanation_concaveObstacle.md) |
+   | 5 | Compare the old and the new planner | [oldAndNew](Documents/Documentation_Greedy_DemoExplanation_oldAndNew.md) |
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+2. After running the main script to define the included directories for utility functions, one can then navigate to the Functions directory and run any of the functions or scripts there as well. All functions for this library are found in the Functions sub-folder. Run any of the various test scripts; each can work as a stand-alone script.
+
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
@@ -224,15 +242,48 @@ for any function to view function details.
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
-## Major release versions
+## Release notes
 
-This code is still in development (alpha testing)
+This code is still in development (alpha testing). Releases are listed newest first. The notes of a release in progress are in the revision history of script_demo_Greedy.m, and move here when it is released.
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+### Greedy_v2026_12_24
+
+2026_12_23 to 2026_12_24 by Sean Brennan, sbrennan@psu.edu (drafted with Claude)
+
+* Moved to IVSG template release v1.10
+  * The libraries are listed in dependencies.json
+  * A menu of demos, in DemoScripts, replaces the example that was in script_demo_Greedy. Each demo plays as panels a reader can step through, and has an explanation file in Documents
+  * Running script_demo_Greedy no longer replaces text in the repo's files, or saves over the pictures in Images
+* Added fcn_Greedy_demoMenu, fcn_Greedy_demoPanels, fcn_Greedy_demoIcon, copied from the Templates repo
+* In fcn_Greedy_greedyPlanner
+  * Input checks use MATLAB's own functions, not DebugTools
+  * Plotting no longer stops with an error when there is no route
+  * Routes and costs are unchanged
+
+### Greedy_v2025_11_22
+
+2025_11_22 by Sean Brennan, sbrennan@psu.edu
+
+* In script_test_fcn_Greedy_greedyPlanner
+  * Added non-convex test case
+  * Shows that the Greedy algorithm works and that old version fails
+
+### Greedy_v2025_11_21
+
+2025_11_15 by Sean Brennan, sbrennan@psu.edu
+
+* Created this demo script of core functions
+
+2025_11_21 by Sean Brennan, sbrennan@psu.edu
+
+* Updating rev lists
+* confirmed greedyPlanner works at basic level
+
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
@@ -241,9 +292,9 @@ This code is still in development (alpha testing)
 
 Sean Brennan - [sbrennan@psu.edu](sbrennan@psu.edu)
 
-Project Link: [hhttps://github.com/ivsg-psu/PathPlanning_GridFreePlanners_Greedy](https://github.com/ivsg-psu/PathPlanning_GridFreePlanners_Greedy)
+Project Link: [https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Greedy](https://github.com/ivsg-psu/PathPlanning_GridFreePathPlanners_Greedy)
 
-<a href="#pathplanning_gridfreeplanners_greedy">Back to top</a>
+<a href="#pathplanning_gridfreepathplanners_greedy">Back to top</a>
 
 ***
 
